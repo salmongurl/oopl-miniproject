@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - OOP Project</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/forms.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+
+    <header class="app-header">
+        <div>
+            <p class="eyebrow">Enterprise OOP Demonstration</p>
+            <h1>Hospital Management System</h1>
+            <p class="subtitle">Multi-hospital workflow platform with interconnected OOP relationships</p>
+        </div>
+        <div class="header-controls">
+            <label for="activeHospitalSelect">Active Hospital</label>
+            <select id="activeHospitalSelect"></select>
+        </div>
+    </header>
+
+    <div id="globalMessage" class="message-banner info">Welcome. Select or create a hospital to begin.</div>
+
+    <section class="card">
+        <h2>Hospital Administration</h2>
+        <div class="layout-grid two">
+            <form id="hospitalForm" class="form-card">
+                <h3>Create Hospital</h3>
+                <label>
+                    Hospital Name
+                    <input type="text" name="name" placeholder="Enter hospital name" required>
+                </label>
+                <label>
+                    Address
+                    <input type="text" name="address" placeholder="City or full address" required>
+                </label>
+                <label>
+                    Contact Number
+                    <input type="text" name="contactNumber" placeholder="Hospital phone" required>
+                </label>
+                <button type="submit">Create Hospital</button>
+            </form>
+
+            <div class="form-card">
+                <h3>Data Controls</h3>
+                <p class="muted">Export, import, or reset complete system data for demo and backup workflows.</p>
+                <div class="control-group">
+                    <button type="button" id="exportDataBtn">Export Data</button>
+                    <label class="file-input-label">
+                        Import Data
+                        <input type="file" id="importDataInput" accept="application/json">
+                    </label>
+                    <button type="button" id="resetDataBtn" class="danger">Reset All Data</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <nav class="tab-nav">
+        <button type="button" data-tab-target="dashboard">Overview</button>
+        <button type="button" data-tab-target="patients-doctors">Patients and Doctors</button>
+        <button type="button" data-tab-target="appointments">Appointments</button>
+        <button type="button" data-tab-target="emergency">Emergency</button>
+        <button type="button" data-tab-target="billing">Billing and Insurance</button>
+        <button type="button" data-tab-target="inventory">Medicine Inventory</button>
+        <button type="button" data-tab-target="schedule">Staff Scheduling</button>
+    </nav>
+
+    <main>
+        <section data-tab-panel="dashboard" class="tab-panel">
+            <div class="card">
+                <h2>Operational Dashboard</h2>
+                <div id="dashboardStats" class="stats-grid"></div>
+            </div>
+        </section>
+
+        <section data-tab-panel="patients-doctors" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Patient and Doctor Management</h2>
+                <div class="layout-grid three">
+                    <form id="doctorForm" class="form-card">
+                        <h3>Register Doctor</h3>
+                        <label>First Name<input type="text" name="firstName" required></label>
+                        <label>Last Name<input type="text" name="lastName" required></label>
+                        <label>Email<input type="email" name="email"></label>
+                        <label>Phone<input type="text" name="phone"></label>
+                        <label>Date of Birth<input type="date" name="dateOfBirth"></label>
+                        <label>Specialization<input type="text" name="specialization" required></label>
+                        <label>License Number<input type="text" name="licenseNumber" required></label>
+                        <label>Department
+                            <select name="departmentId" id="doctorDepartmentId"></select>
+                        </label>
+                        <button type="submit">Register Doctor</button>
+                    </form>
+
+                    <form id="patientForm" class="form-card">
+                        <h3>Register Patient</h3>
+                        <label>First Name<input type="text" name="firstName" required></label>
+                        <label>Last Name<input type="text" name="lastName" required></label>
+                        <label>Email<input type="email" name="email"></label>
+                        <label>Phone<input type="text" name="phone"></label>
+                        <label>Date of Birth<input type="date" name="dateOfBirth"></label>
+                        <label>Department
+                            <select name="departmentId" id="patientDepartmentId"></select>
+                        </label>
+                        <label>Assigned Doctor
+                            <select name="assignedDoctorId" id="patientAssignedDoctorId"></select>
+                        </label>
+                        <h4>Insurance (Optional)</h4>
+                        <label>Provider<input type="text" name="provider"></label>
+                        <label>Policy Number<input type="text" name="policyNumber"></label>
+                        <label>Coverage Percent<input type="number" name="coveragePercent" min="0" max="100"></label>
+                        <label>Copay<input type="number" name="copay" min="0" step="0.01"></label>
+                        <button type="submit">Register Patient</button>
+                    </form>
+
+                    <form id="assignmentForm" class="form-card">
+                        <h3>Assign Patient to Doctor</h3>
+                        <label>Patient
+                            <select name="patientId" id="assignmentPatientId"></select>
+                        </label>
+                        <label>Doctor
+                            <select name="doctorId" id="assignmentDoctorId"></select>
+                        </label>
+                        <button type="submit">Assign</button>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <h3>Doctors</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Specialization</th>
+                                <th>Departments</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctorTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-card">
+                    <h3>Patients</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>MRN</th>
+                                <th>Assigned Doctor</th>
+                                <th>Insurance</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section data-tab-panel="appointments" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Appointment System</h2>
+                <form id="appointmentForm" class="form-card inline-grid">
+                    <label>Department
+                        <select name="departmentId" id="appointmentDepartmentId"></select>
+                    </label>
+                    <label>Patient
+                        <select name="patientId" id="appointmentPatientId"></select>
+                    </label>
+                    <label>Doctor
+                        <select name="doctorId" id="appointmentDoctorId"></select>
+                    </label>
+                    <label>Date<input type="date" name="date" required></label>
+                    <label>Start Time<input type="time" name="startTime" required></label>
+                    <label>End Time<input type="time" name="endTime" required></label>
+                    <label class="full-width">Notes<input type="text" name="notes" placeholder="Consultation notes"></label>
+                    <button type="submit">Book Appointment</button>
+                </form>
+
+                <div class="table-card">
+                    <h3>Appointments</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Department</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section data-tab-panel="emergency" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Emergency Handling</h2>
+                <div class="layout-grid two">
+                    <form id="emergencyForm" class="form-card">
+                        <h3>Emergency Admission</h3>
+                        <label>Patient
+                            <select name="patientId" id="emergencyPatientId"></select>
+                        </label>
+                        <label>Department
+                            <select name="departmentId" id="emergencyDepartmentId"></select>
+                        </label>
+                        <label>Triage Level
+                            <select name="triageLevel" id="emergencyTriageLevel"></select>
+                        </label>
+                        <label>Notes
+                            <textarea name="notes" rows="3" placeholder="Chief complaint and observations"></textarea>
+                        </label>
+                        <button type="submit">Add to Emergency Queue</button>
+                    </form>
+
+                    <div class="form-card">
+                        <h3>Queue Controls</h3>
+                        <p class="muted">Emergency cases are prioritized by CRITICAL, URGENT, and NORMAL triage levels.</p>
+                        <button type="button" id="dequeueEmergencyBtn">Move Next Case to In-Treatment</button>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <h3>Emergency Queue</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Assigned Doctor</th>
+                                <th>Triage</th>
+                                <th>Status</th>
+                                <th>Arrival</th>
+                                <th>Notes</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emergencyQueueBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section data-tab-panel="billing" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Insurance and Billing</h2>
+                <div class="layout-grid two">
+                    <form id="invoiceGenerateForm" class="form-card">
+                        <h3>Generate Invoice</h3>
+                        <label>Appointment
+                            <select name="appointmentId" id="billingAppointmentId"></select>
+                        </label>
+                        <label>Additional Charge Description<input type="text" name="description" placeholder="Lab test / procedure"></label>
+                        <label>Additional Charge Amount<input type="number" name="amount" step="0.01" min="0"></label>
+                        <button type="submit">Generate Invoice</button>
+                    </form>
+
+                    <form id="paymentForm" class="form-card">
+                        <h3>Record Payment</h3>
+                        <label>Invoice
+                            <select name="invoiceId" id="paymentInvoiceId"></select>
+                        </label>
+                        <label>Amount<input type="number" name="amount" step="0.01" min="0.01" required></label>
+                        <label>Method
+                            <select name="method">
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                                <option value="upi">UPI</option>
+                                <option value="insurance">Insurance Settlement</option>
+                            </select>
+                        </label>
+                        <button type="submit">Record Payment</button>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <h3>Invoices</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Created</th>
+                                <th>Total</th>
+                                <th>Insurance</th>
+                                <th>Patient Owes</th>
+                                <th>Paid</th>
+                                <th>Balance</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section data-tab-panel="inventory" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Medicine Inventory and Prescriptions</h2>
+                <div class="layout-grid three">
+                    <form id="medicineForm" class="form-card">
+                        <h3>Add Medicine</h3>
+                        <label>Name<input type="text" name="name" required></label>
+                        <label>Generic Name<input type="text" name="genericName"></label>
+                        <label>Strength<input type="text" name="strength" required></label>
+                        <label>Price<input type="number" name="price" step="0.01" min="0.01" required></label>
+                        <label>Batch Number<input type="text" name="batchNumber" required></label>
+                        <label>Expiry Date<input type="date" name="expiryDate" required></label>
+                        <button type="submit">Add Medicine</button>
+                    </form>
+
+                    <form id="stockForm" class="form-card">
+                        <h3>Update Stock</h3>
+                        <label>Department
+                            <select name="departmentId" id="stockDepartmentId"></select>
+                        </label>
+                        <label>Medicine
+                            <select name="medicineId" id="stockMedicineId"></select>
+                        </label>
+                        <label>Quantity<input type="number" name="quantity" min="0" required></label>
+                        <label>Reorder Level<input type="number" name="reorderLevel" min="1" required></label>
+                        <button type="submit">Update Inventory</button>
+                    </form>
+
+                    <form id="prescriptionForm" class="form-card">
+                        <h3>Create Prescription</h3>
+                        <label>Appointment
+                            <select name="appointmentId" id="prescriptionAppointmentId"></select>
+                        </label>
+                        <label>Medicine
+                            <select name="medicineId" id="prescriptionMedicineId"></select>
+                        </label>
+                        <label>Quantity<input type="number" name="quantity" min="1" required></label>
+                        <label>Duration (days)<input type="number" name="durationDays" min="1" required></label>
+                        <button type="submit">Create Prescription</button>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <h3>Stock Ledger</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Inventory ID</th>
+                                <th>Department</th>
+                                <th>Medicine</th>
+                                <th>Strength</th>
+                                <th>Quantity</th>
+                                <th>Reorder Level</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="table-card">
+                    <h3>Prescriptions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Appointment</th>
+                                <th>Patient</th>
+                                <th>Items</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prescriptionTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-card">
+                    <h3>Low Stock Alerts</h3>
+                    <div id="lowStockAlerts"></div>
+                </div>
+            </div>
+        </section>
+
+        <section data-tab-panel="schedule" class="tab-panel" hidden>
+            <div class="card">
+                <h2>Staff Scheduling</h2>
+                <form id="shiftForm" class="form-card inline-grid">
+                    <label>Doctor
+                        <select name="doctorId" id="shiftDoctorId"></select>
+                    </label>
+                    <label>Department
+                        <select name="departmentId" id="shiftDepartmentId"></select>
+                    </label>
+                    <label>Date<input type="date" name="date" required></label>
+                    <label>Start Time<input type="time" name="startTime" required></label>
+                    <label>End Time<input type="time" name="endTime" required></label>
+                    <label>Shift Type
+                        <select name="shiftType">
+                            <option value="morning">Morning</option>
+                            <option value="evening">Evening</option>
+                            <option value="night">Night</option>
+                        </select>
+                    </label>
+                    <button type="submit">Assign Shift</button>
+                </form>
+
+                <div class="table-card">
+                    <h3>Shift Schedule</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Doctor</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shiftTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>

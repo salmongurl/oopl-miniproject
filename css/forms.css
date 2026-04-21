@@ -1,0 +1,141 @@
+form {
+    margin: 0;
+}
+
+.form-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.95rem;
+    background: #ffffff;
+    display: grid;
+    gap: 0.62rem;
+}
+
+.form-card label {
+    display: grid;
+    gap: 0.32rem;
+    font-size: 0.86rem;
+    color: #375c72;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid #cbdae4;
+    border-radius: 9px;
+    padding: 0.5rem 0.6rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: #fcfeff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid rgba(0, 139, 139, 0.14);
+    border-color: var(--primary);
+}
+
+.table-card {
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.95rem;
+    background: #ffffff;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+}
+
+thead th {
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #5a7384;
+    border-bottom: 1px solid #d6e4ec;
+    padding: 0.56rem 0.45rem;
+}
+
+tbody td {
+    border-bottom: 1px solid #edf3f7;
+    padding: 0.52rem 0.45rem;
+    font-size: 0.88rem;
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background: #f8fbfd;
+}
+
+tbody td button {
+    margin-right: 0.4rem;
+    margin-bottom: 0.2rem;
+    padding: 0.38rem 0.6rem;
+    font-size: 0.79rem;
+}
+
+.status,
+.triage {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.17rem 0.52rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status.booked {
+    background: #e6f4ff;
+    color: #1f5f8d;
+}
+
+.status.completed,
+.status.paid {
+    background: #e7f8ee;
+    color: #1b7048;
+}
+
+.status.cancelled,
+.status.overdue {
+    background: #ffe8e8;
+    color: #983838;
+}
+
+.status.partially_paid {
+    background: #fff3dc;
+    color: #7a4f13;
+}
+
+.status.pending,
+.status.prescribed {
+    background: #edf0ff;
+    color: #384b95;
+}
+
+.triage.critical {
+    background: #ffe5e5;
+    color: #9b2f2f;
+}
+
+.triage.urgent {
+    background: #fff2e0;
+    color: #92580f;
+}
+
+.triage.normal {
+    background: #e6f7ef;
+    color: #206a49;
+}
+
+#lowStockAlerts ul {
+    margin: 0;
+    padding-left: 1rem;
+    color: #7e4f13;
+}

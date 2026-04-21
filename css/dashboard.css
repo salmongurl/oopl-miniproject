@@ -1,0 +1,74 @@
+stats-grid {
+    display: grid;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.9rem;
+}
+
+.stat-card {
+    border-radius: 14px;
+    border: 1px solid #d4e6ed;
+    background: #f5fbfd;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 999px;
+    right: -50px;
+    top: -40px;
+    background: rgba(0, 139, 139, 0.14);
+}
+
+.stat-card h3 {
+    margin: 0;
+    color: #33596d;
+    font-size: 0.88rem;
+}
+
+.stat-card p {
+    margin: 0.55rem 0 0;
+    font-size: 1.45rem;
+    font-family: "Sora", sans-serif;
+}
+
+.stat-card.alert {
+    background: #fff4f0;
+    border-color: #ffd7ca;
+}
+
+.stat-card.alert::after {
+    background: rgba(255, 127, 80, 0.18);
+}
+
+.stat-card.warn {
+    background: #fff8e8;
+    border-color: #f8e2af;
+}
+
+.stat-card.warn::after {
+    background: rgba(217, 137, 18, 0.18);
+}
+
+.tab-panel {
+    animation: fadeIn 0.35s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
